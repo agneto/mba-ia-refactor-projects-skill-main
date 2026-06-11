@@ -1,8 +1,8 @@
 from flask import jsonify, request
-from src.config.database import db
-from src.models.task import Task
-from src.models.user import User
-from src.models.category import Category
+from ..config.database import db
+from ..models.task import Task
+from ..models.user import User
+from ..models.category import Category
 from datetime import datetime, timedelta
 
 def summary_report():

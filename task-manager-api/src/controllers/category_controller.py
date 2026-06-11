@@ -1,7 +1,7 @@
 from flask import jsonify, request
-from src.config.database import db
-from src.models.category import Category
-from src.models.task import Task
+from ..config.database import db
+from ..models.category import Category
+from ..models.task import Task
 
 def get_categories():
     categories = Category.query.all()

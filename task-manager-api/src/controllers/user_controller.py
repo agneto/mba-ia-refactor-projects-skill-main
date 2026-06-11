@@ -1,7 +1,7 @@
 from flask import jsonify, request
-from src.config.database import db
-from src.models.user import User
-from src.models.task import Task
+from ..config.database import db
+from ..models.user import User
+from ..models.task import Task
 import re
 
 def get_users():

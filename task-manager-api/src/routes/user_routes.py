@@ -1,5 +1,5 @@
 from flask import Blueprint
-from src.controllers.user_controller import (
+from ..controllers.user_controller import (
     get_users, get_user, create_user, update_user, delete_user, get_user_tasks, login
 )
 

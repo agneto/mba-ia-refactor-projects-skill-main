@@ -1,5 +1,5 @@
 from flask import Blueprint
-from src.controllers.report_controller import summary_report, user_report
+from ..controllers.report_controller import summary_report, user_report
 
 report_bp = Blueprint('reports', __name__)
 

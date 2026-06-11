@@ -1,5 +1,5 @@
 from flask import Blueprint
-from src.controllers.task_controller import (
+from ..controllers.task_controller import (
     get_tasks, get_task, create_task, update_task, delete_task, search_tasks, task_stats
 )
 

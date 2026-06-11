@@ -4,6 +4,8 @@ from .config.database import db
 from .config.settings import Config
 from .routes.task_routes import task_bp
 from .routes.user_routes import user_bp
+from .routes.category_routes import category_bp
+from .routes.report_routes import report_bp
 import datetime
 
 def create_app(config_class=Config):
@@ -16,13 +18,8 @@ def create_app(config_class=Config):
     # Register Blueprints
     app.register_blueprint(task_bp)
     app.register_blueprint(user_bp)
-    
-    # Optional: Register report blueprint if it exists
-    try:
-        from .routes.report_routes import report_bp
-        app.register_blueprint(report_bp)
-    except ImportError:
-        pass
+    app.register_blueprint(category_bp)
+    app.register_blueprint(report_bp)
 
     @app.route('/health')
     def health():
