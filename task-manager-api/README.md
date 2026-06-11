@@ -33,7 +33,7 @@ O projeto utiliza variáveis de ambiente para configurações sensíveis. Caso n
 
 ### 3. Popular o banco de dados
 ```bash
-python seed.py
+python3 -m src.seed
 ```
 
 ### 4. Iniciar a aplicação
