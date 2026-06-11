@@ -447,7 +447,7 @@ node src/app.js
 **Projeto 3 (Python/Flask):**
 ```bash
 cd task-manager-api
-python3 app.py # Wrapper que chama src.app
+python3 -m src.app
 ```
 
 ### Validação
