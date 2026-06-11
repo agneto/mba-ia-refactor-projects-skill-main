@@ -33,6 +33,7 @@ Esta skill automatiza a análise, auditoria e refatoração de projetos legados 
 2. Execute a refatoração, aplicando os padrões de transformação do playbook para cada anti-pattern encontrado.
 3. Extraia configurações hardcoded para arquivos de configuração ou variáveis de ambiente.
 4. Garanta que a lógica de negócio esteja separada da lógica de roteamento e acesso a dados.
-5. **Validação:** Verifique se a aplicação inicia corretamente e se os endpoints originais continuam funcionando.
+5. **Limpeza de Legado:** Remova todos os arquivos e pastas da raiz que foram migrados para `src/`, mantendo apenas arquivos de configuração (ex: `requirements.txt`, `.gitignore`).
+6. **Validação:** Verifique se a aplicação inicia corretamente e se os endpoints originais continuam funcionando.
 
 **Referência:** `mvc_guidelines.md`, `refactoring_playbook.md`
