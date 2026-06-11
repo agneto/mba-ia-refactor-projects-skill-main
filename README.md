@@ -399,49 +399,60 @@ O catálogo inclui 9 anti-patterns variando de CRITICAL (SQL Injection, Hardcode
 **Antes:**
 ```
 code-smells-project/
-├── app.py
+├── app.py (God File)
 ├── controllers.py
 ├── database.py
 └── models.py
 ```
 **Depois:**
 ```
-code-smells-project/src/
-├── app.py
-├── config/settings.py, database.py
-├── controllers/product_controller.py, ...
-├── models/product.py, ...
-└── routes/product_routes.py, ...
+code-smells-project/
+├── src/
+│   ├── app.py (Composition Root)
+│   ├── config/ (Settings & DB)
+│   ├── models/ (Domain models)
+│   ├── controllers/ (Business logic)
+│   ├── routes/ (Blueprints)
+│   └── services/ (External services)
+└── requirements.txt
 ```
 
 ### Checklist de Validação (Resumo 3/3 Projetos)
 - [x] Linguagem e Framework detectados corretamente.
-- [x] Mínimo de 5 findings por projeto.
-- [x] Estrutura MVC implementada com sucesso.
-- [x] Queries parametrizadas e segredos removidos do código.
-- [x] Aplicações validadas via checagem de sintaxe e estrutura.
+- [x] Mínimo de 5 findings por projeto documentados em `reports/`.
+- [x] Estrutura MVC implementada com sucesso dentro da pasta `src/`.
+- [x] Ponto de entrada (entry point) configurado para delegar à nova arquitetura.
+- [x] Segredos e credenciais movidos para variáveis de ambiente.
+- [x] Queries parametrizadas eliminando SQL Injection.
 
 ## Como Executar
 
 ### Pré-requisitos
 - Gemini CLI instalado.
-- Python 3 e Node.js instalados para validação.
+- Python 3 e Node.js instalados.
 
-### Comandos
-1. Entre na pasta de qualquer um dos projetos.
-2. Invoque a skill:
-   ```bash
-   gemini "/refactor-arch"
-   ```
-3. Siga as instruções na tela:
-   - Revise o resumo da análise (Fase 1).
-   - Analise o relatório de auditoria e confirme com `y` (Fase 2).
-   - Aguarde a refatoração e verifique a nova pasta `src/` (Fase 3).
+### Comandos para Testar a Refatoração
+**Projeto 1 (Python/Flask):**
+```bash
+cd code-smells-project
+python3 -m src.app
+```
+
+**Projeto 2 (Node.js/Express):**
+```bash
+cd ecommerce-api-legacy
+node src/app.js
+```
+
+**Projeto 3 (Python/Flask):**
+```bash
+cd task-manager-api
+python3 app.py # Wrapper que chama src.app
+```
 
 ### Validação
-Para validar a refatoração, verifique a nova estrutura de pastas e execute a checagem de sintaxe:
-- **Python:** `python3 -m py_compile src/app.py`
-- **Node.js:** `node -c src/app.js`
+- **Audit Reports:** Localizados em `reports/audit-project-{1,2,3}.md`.
+- **Skill:** Localizada em cada projeto sob `.gemini/skills/refactor-arch/`.
 
 ### README.md deve conter
 
