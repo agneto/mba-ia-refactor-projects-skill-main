@@ -417,13 +417,33 @@ code-smells-project/
 └── requirements.txt
 ```
 
-### Checklist de Validação (Resumo 3/3 Projetos)
-- [x] Linguagem e Framework detectados corretamente.
-- [x] Mínimo de 5 findings por projeto documentados em `reports/`.
-- [x] Estrutura MVC implementada com sucesso dentro da pasta `src/`.
-- [x] Ponto de entrada (entry point) configurado para delegar à nova arquitetura.
-- [x] Segredos e credenciais movidos para variáveis de ambiente.
-- [x] Queries parametrizadas eliminando SQL Injection.
+### Resultados da Validação de Runtime
+
+Todos os projetos foram validados em tempo de execução, garantindo que o boot e os endpoints principais funcionam após a refatoração.
+
+#### 1. code-smells-project (Python/Flask)
+- **Status**: OK
+- **Log de Boot**: `* Running on http://127.0.0.1:5005`
+- **Health Check**: `{"status": "ok", "versao": "1.0.0"}`
+- **Endpoint Produtos**: `{"dados": [...], "sucesso": true}`
+
+#### 2. ecommerce-api-legacy (Node.js/Express)
+- **Status**: OK
+- **Log de Boot**: `Frankenstein LMS rodando na porta 3006...`
+- **Relatório Financeiro**: `[{"course":"Clean Architecture","revenue":997,"students":[{"student":"Leonan","paid":997}]}]`
+
+#### 3. task-manager-api (Python/Flask)
+- **Status**: OK
+- **Log de Boot**: `* Running on http://127.0.0.1:5007`
+- **Health Check**: `{"status": "ok", "timestamp": "2026-06-11 21:05:07.487656"}`
+- **Endpoint Tasks**: `200 OK`
+
+### Checklist de Validação Final
+- [x] Boot sem erros em todos os projetos.
+- [x] Endpoints originais respondendo corretamente.
+- [x] Queries parametrizadas (verificado via análise de código).
+- [x] Segredos via variáveis de ambiente (verificado via análise de código).
+- [x] Estrutura MVC rigorosa em `src/`.
 
 ## Como Executar
 
