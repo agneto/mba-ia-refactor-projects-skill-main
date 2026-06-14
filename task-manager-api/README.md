@@ -8,13 +8,12 @@ Esta API foi refatorada para o padrão MVC rigoroso como parte do desafio `refac
 task-manager-api/
 ├── src/
 │   ├── app.py              # Composition Root (Flask Factory)
+│   ├── seed.py             # Script para popular o banco de dados
 │   ├── config/             # Configurações (DB, Settings via ENV)
 │   ├── controllers/        # Lógica de controle e orquestração
 │   ├── models/             # Modelos de dados (SQLAlchemy)
 │   ├── routes/             # Definição de endpoints (Blueprints)
-│   ├── services/           # Serviços externos (Email/Notificação)
-│   └── utils/              # Helpers e utilitários
-├── seed.py                 # Script para popular o banco de dados
+│   └── services/           # Serviços externos (Email/Notificação)
 ├── requirements.txt        # Dependências do projeto
 └── .gemini/skills/         # Skill de refatoração utilizada
 ```
@@ -29,7 +28,7 @@ pip install -r requirements.txt
 ### 2. Configurar ambiente (opcional)
 O projeto utiliza variáveis de ambiente para configurações sensíveis. Caso não definidas, valores padrão serão usados.
 - `DATABASE_URL`: URL de conexão do banco (padrão: `sqlite:///tasks.db`)
-- `SECRET_KEY`: Chave para sessões (padrão: `super-secret-key-123`)
+- `SECRET_KEY`: Chave para sessões (padrão de dev: `dev-only-change-me`)
 
 ### 3. Popular o banco de dados
 ```bash

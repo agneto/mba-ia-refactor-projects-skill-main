@@ -1,9 +1,9 @@
 const config = {
     port: process.env.PORT || 3000,
     dbUser: process.env.DB_USER || "admin_master",
-    dbPass: process.env.DB_PASS || "senha_super_secreta_prod_123",
-    paymentGatewayKey: process.env.PAYMENT_GATEWAY_KEY || "pk_live_1234567890abcdef",
-    smtpUser: process.env.SMTP_USER || "no-reply@fullcycle.com.br"
+    dbPass: process.env.DB_PASS || "dev-only-change-me",
+    paymentGatewayKey: process.env.PAYMENT_GATEWAY_KEY || "dev-only-change-me",
+    smtpUser: process.env.SMTP_USER || "no-reply@example.com"
 };
 
 module.exports = config;
