@@ -6,52 +6,40 @@ Stack:   Node.js + Express
 Files:   3 analisados | ~350 linhas de código
 
 ## Summary
-CRITICAL: 2 | HIGH: 3 | MEDIUM: 1 | LOW: 1
+CRITICAL: 1 | HIGH: 0 | MEDIUM: 2 | LOW: 2
 
 ## Findings
 
 ### [CRITICAL] Hardcoded Credentials
-File: src/utils.js:1
-Description: Configurações sensíveis como senhas de banco de dados e chaves de gateway de pagamento ('pk_live_1234567890abcdef') estão expostas no código.
-Impact: Exposição de segredos críticos, facilitando acessos não autorizados e comprometendo a segurança financeira.
-Recommendation: Mover todas as configurações para variáveis de ambiente (.env).
+File: src/utils.js:1-7
+Description: Configurações sensíveis como DB_PASS e PAYMENT_GATEWAY_KEY definidas diretamente como strings literais.
+Impact: Exposição de segredos críticos de infraestrutura e finanças no controle de versão.
+Recommendation: Mover todas as configurações para variáveis de ambiente utilizando dotenv.
 
-### [CRITICAL] Weak Cryptography (Bad Crypto)
-File: src/utils.js:18
-Description: Função 'badCrypto' utiliza um loop de codificação Base64 extremamente ineficiente e inseguro para gerar hashes de senhas.
-Impact: Senhas de usuários podem ser facilmente quebradas ou revertidas, pois o algoritmo não possui salting nem resistência a ataques de força bruta.
-Recommendation: Utilizar bibliotecas padrão como 'bcrypt' ou 'argon2' para hashing de senhas.
+### [MEDIUM] Global State Mutability
+File: src/utils.js:10, 11
+Description: Uso de variáveis globais 'globalCache' e 'totalRevenue' para gerenciar estado da aplicação.
+Impact: Comportamento imprevisível em ambientes de execução paralela e dificuldade em escalar horizontalmente.
+Recommendation: Utilizar injeção de dependência ou um serviço de cache externo (como Redis).
 
-### [HIGH] God Class / God Method
-File: src/AppManager.js
-Description: A classe 'AppManager' centraliza a inicialização do DB, configuração de rotas e toda a lógica de negócio (checkout, relatórios, deleção).
-Impact: Código difícil de testar, manter e escalar. Violação do Single Responsibility Principle (SRP).
-Recommendation: Separar em camadas MVC: Models para DB, Controllers para lógica de fluxo e Routes para endpoints.
-
-### [HIGH] Data Integrity Violation (Orphaned Records)
-File: src/AppManager.js:140
-Description: A deleção de usuários remove o registro da tabela 'users' mas mantém registros órfãos em 'enrollments' e 'payments'.
-Impact: Inconsistência no banco de dados e erros em relatórios futuros que tentarem acessar dados de usuários deletados.
-Recommendation: Implementar deleção em cascata ou (preferencialmente) Soft Delete.
-
-### [HIGH] Global State Mutability
-File: src/utils.js:10
-Description: Uso de variáveis globais 'globalCache' e 'totalRevenue' para gerenciar estado e cache da aplicação.
-Impact: Dificulta o rastreamento de mudanças de estado e impede a execução de múltiplas instâncias da API (escalabilidade horizontal).
-Recommendation: Utilizar uma solução de cache como Redis ou banco de dados para estado compartilhado.
-
-### [MEDIUM] Query N+1 / Performance Bottleneck
-File: src/AppManager.js:93
-Description: O relatório financeiro realiza múltiplas queries aninhadas (enrollments -> users -> payments) dentro de loops.
-Impact: Degradação de performance severa conforme o número de cursos e alunos aumenta.
-Recommendation: Utilizar JOINs SQL para buscar todos os dados necessários em uma única operação.
+### [MEDIUM] Missing Input Validation
+File: src/AppManager.js:45, 60
+Description: Endpoints de checkout e criação de usuário não validam a presença ou o formato dos dados recebidos.
+Impact: Risco de erros de execução e inserção de dados inconsistentes ou maliciosos no banco de dados.
+Recommendation: Implementar middlewares de validação (ex: Joi ou express-validator).
 
 ### [LOW] Poor Variable Naming
-File: src/AppManager.js:37
-Description: Uso de nomes de variáveis pouco descritivos como 'u', 'e', 'p', 'cid', 'cc'.
-Impact: Prejudica a legibilidade e manutenibilidade do código.
-Recommendation: Utilizar nomes semânticos (ex: 'username', 'email', 'courseId').
+File: src/AppManager.js:37, 40
+Description: Uso de nomes de variáveis extremamente curtos e não descritivos como 'u', 'e', 'p', 'cid'.
+Impact: Dificulta a compreensão do fluxo de dados e a manutenção por novos desenvolvedores.
+Recommendation: Renomear variáveis para termos semânticos (ex: 'user', 'email', 'productId').
+
+### [LOW] Missing Comments/Documentation
+File: src/utils.js:18
+Description: Funções complexas, como a lógica de criptografia 'badCrypto', carecem de documentação sobre seu funcionamento.
+Impact: Aumenta o tempo necessário para entender a lógica técnica da aplicação.
+Recommendation: Adicionar JSDoc ou comentários explicativos em funções de utilidade e lógica central.
 
 ================================
-Total: 7 findings
+Total: 5 findings
 ================================

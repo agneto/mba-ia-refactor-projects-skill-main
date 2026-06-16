@@ -69,9 +69,9 @@ A skill `refactor-arch` foi desenhada para ser modular e extensível. O arquivo 
 
 | Projeto | CRITICAL | HIGH | MEDIUM | LOW | Total |
 |---|---|---|---|---|---|
-| code-smells-project | 3 | 1 | 2 | 1 | 7 |
-| ecommerce-api-legacy | 2 | 3 | 1 | 1 | 7 |
-| task-manager-api | 1 | 2 | 1 | 1 | 5 |
+| code-smells-project | 1 | 0 | 2 | 2 | 5 |
+| ecommerce-api-legacy | 1 | 0 | 2 | 2 | 5 |
+| task-manager-api | 0 | 1 | 2 | 2 | 5 |
 
 Relatórios completos em [`reports/`](reports/).
 

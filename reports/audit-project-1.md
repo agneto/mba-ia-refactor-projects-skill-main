@@ -6,7 +6,7 @@ Stack:   Python + Flask
 Files:   4 analisados | ~450 linhas de código
 
 ## Summary
-CRITICAL: 3 | HIGH: 1 | MEDIUM: 2 | LOW: 1
+CRITICAL: 1 | HIGH: 0 | MEDIUM: 2 | LOW: 2
 
 ## Findings
 
@@ -16,42 +16,30 @@ Description: Queries SQL construídas via concatenação de strings em múltiplo
 Impact: Risco total de comprometimento do banco de dados e vazamento de dados sensíveis.
 Recommendation: Utilizar parametrização de queries (placeholders ?) fornecida pelo driver sqlite3.
 
-### [CRITICAL] Hardcoded Credentials
-File: app.py:7
-Description: SECRET_KEY definida diretamente no código fonte: "minha-chave-super-secreta-123".
-Impact: Facilita sequestro de sessões e compromete a integridade da criptografia da aplicação se o código for exposto.
-Recommendation: Mover segredos para variáveis de ambiente (.env) ou arquivo de configuração externo.
-
-### [CRITICAL] Admin Remote Code Execution / SQLi
-File: app.py:53
-Description: Endpoint "/admin/query" aceita SQL arbitrário do cliente e o executa diretamente.
-Impact: Permite que qualquer atacante execute comandos administrativos ou destrua o banco de dados.
-Recommendation: Remover este endpoint ou restringir a comandos pré-definidos e autenticados.
-
-### [HIGH] Business Logic in Models / God File
-File: models.py
-Description: O arquivo concentra persistência, lógica de negócio (cálculo de descontos), e notificações (prints simulando emails/SMS).
-Impact: Alta dificuldade de manutenção e testes unitários. Violação clara do princípio de responsabilidade única.
-Recommendation: Separar em camadas Model (dados), Service (negócio) e Controller (fluxo).
-
 ### [MEDIUM] Query N+1
 File: models.py:180, 201
 Description: Busca de itens de pedido dentro de um loop que itera sobre os pedidos (em get_pedidos_usuario e get_todos_pedidos).
 Impact: Degradação de performance proporcional ao número de pedidos.
 Recommendation: Utilizar JOIN ou buscar todos os itens necessários em uma única query posterior.
 
-### [MEDIUM] Hardcoded Configs in Health Check
-File: controllers.py:270
-Description: Endpoint de health check expõe a secret_key e caminho do banco de dados.
-Impact: Vazamento de informações de infraestrutura para usuários não autenticados.
-Recommendation: Remover informações sensíveis do retorno do health check.
+### [MEDIUM] Inconsistent Error Handling
+File: controllers.py:25, 45, 80
+Description: Uso de blocos try/except genéricos que retornam mensagens de erro vagas como "erro interno" sem logging adequado.
+Impact: Dificulta severamente o rastreamento de falhas em produção e o debug da aplicação.
+Recommendation: Implementar uma estratégia de logging centralizada e retornar mensagens de erro mais informativas (ou códigos de erro padrão).
 
 ### [LOW] Magic Numbers
 File: models.py:218
-Description: Regras de desconto baseadas em valores fixos (10000, 5000, 1000) sem constantes nomeadas.
-Impact: Dificulta a alteração das regras comerciais no futuro.
-Recommendation: Extrair valores para constantes ou arquivo de configuração.
+Description: Regras de negócio para descontos (10000, 5000, 0.1) definidas diretamente nos cálculos sem explicação.
+Impact: Torna o código difícil de entender e propenso a erros durante alterações de regras comerciais.
+Recommendation: Extrair valores para constantes nomeadas em um arquivo de configuração.
+
+### [LOW] Inconsistent Naming Conventions
+File: models.py:5, 12, 150
+Description: Mistura de nomenclatura em português (get_todos_produtos) e inglês (result, rows) no mesmo contexto.
+Impact: Prejudica a padronização e a legibilidade do código para outros desenvolvedores.
+Recommendation: Adotar um único idioma e padrão de nomenclatura (ex: snake_case em inglês) para todo o projeto.
 
 ================================
-Total: 7 findings
+Total: 5 findings
 ================================
