@@ -16,25 +16,25 @@ Entrega de uma Skill (`refactor-arch`) capaz de:
 ## 1. Análise Manual
 
 ### Projeto 1: code-smells-project (Python/Flask)
-1. **[CRITICAL] SQL Injection**: Queries construídas via concatenação em `models.py`.
-2. **[CRITICAL] Hardcoded Credentials**: `SECRET_KEY` exposta em `app.py`.
-3. **[HIGH] God Class**: `models.py` contém persistência, lógica de negócio e notificações.
-4. **[MEDIUM] Query N+1**: Busca de itens dentro de loops em relatórios.
-5. **[LOW] Magic Numbers**: Valores de desconto fixos sem constantes nomeadas.
+1. **[CRITICAL] SQL Injection**: Em `models.py`, queries são construídas via concatenação de strings (ex: `id = " + str(id)`), permitindo execução de comandos arbitrários.
+2. **[MEDIUM] Query N+1**: No método `get_todos_pedidos`, são feitas queries adicionais dentro de loops para buscar itens, degradando a performance.
+3. **[MEDIUM] Inconsistent Error Handling**: Uso de blocos `try/except` genéricos que retornam "erro interno" sem detalhamento ou logs adequados para depuração.
+4. **[LOW] Magic Numbers**: Valores de desconto fixos (`10000`, `0.1`) usados em cálculos sem constantes nomeadas ou explicação.
+5. **[LOW] Inconsistent Naming Conventions**: Mistura de nomes em português e inglês (ex: `get_todos_produtos` vs `result`), prejudicando a padronização do código.
 
 ### Projeto 2: ecommerce-api-legacy (Node.js/Express)
-1. **[CRITICAL] Hardcoded Credentials**: Senhas de DB e chaves de API expostas em `utils.js`.
-2. **[CRITICAL] Weak Cryptography**: Função `badCrypto` usando hash inseguro sem salt.
-3. **[HIGH] God Class**: `AppManager.js` centraliza rotas, DB e lógica.
-4. **[MEDIUM] Query N+1**: Relatórios financeiros com queries aninhadas.
-5. **[LOW] Poor Variable Naming**: Variáveis como `u`, `e`, `p` no fluxo de checkout.
+1. **[CRITICAL] Hardcoded Credentials**: Senhas de banco de dados e chaves de API ('pk_live_...') expostas diretamente no arquivo `utils.js`.
+2. **[MEDIUM] Global State Mutability**: Uso de variáveis globais como `globalCache` e `totalRevenue`, dificultando o rastreamento de estado e escalabilidade.
+3. **[MEDIUM] Missing Input Validation**: Endpoints de checkout e cadastro aceitam dados sem validação prévia de formato ou obrigatoriedade de campos.
+4. **[LOW] Poor Variable Naming**: Uso de nomes genéricos e curtos como `u`, `e`, `p`, `cid` no fluxo de processamento de pedidos.
+5. **[LOW] Missing Comments/Documentation**: Funções complexas de criptografia e checkout não possuem comentários explicando a lógica ou parâmetros.
 
 ### Projeto 3: task-manager-api (Python/Flask)
-1. **[CRITICAL] Hardcoded Secrets**: `SECRET_KEY` e credenciais SMTP expostas.
-2. **[HIGH] Logic in Routes**: Lógica de cálculo de tarefas atrasadas dentro dos Blueprints.
-3. **[MEDIUM] Incomplete Error Handling**: Blocos try/except genéricos sem log detalhado.
-4. **[MEDIUM] Missing Validations**: Falta de validação rigorosa em tipos de dados de entrada.
-5. **[LOW] String Manipulation for Lists**: Campo `tags` tratado como string plana.
+1. **[HIGH] Logic in Routes**: Lógica complexa de negócio, como o cálculo de tarefas "overdue", implementada diretamente nos arquivos de rota (Blueprints).
+2. **[MEDIUM] Incomplete Error Handling**: Captura de exceções genéricas em `task_routes.py` que omitem a causa real da falha para o desenvolvedor.
+3. **[MEDIUM] Redundant Serialization**: Conversão manual de modelos para dicionário implementada repetidamente em múltiplas rotas em vez de centralizada.
+4. **[LOW] String Manipulation for Lists**: Armazenamento e manipulação de `tags` como uma string única separada por vírgulas, propenso a erros de parsing.
+5. **[LOW] Hardcoded Default Values**: Valores padrão de prioridade e status espalhados pelo código em vez de definidos em constantes ou configurações.
 
 ---
 
